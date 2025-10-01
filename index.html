@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ziad Alkamash - Video Editor Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #1a1a1a;
+            --text-color: #e0e0e0;
+            --accent-color: #00b4d8;
+            --highlight-color: #48cae4;
+            --card-bg: #222222;
+            --light-bg: #f0f4f8;
+            --light-text: #1a1a1a;
+            --light-card: #ffffff;
+        }
+        [data-theme="light"] {
+            --primary-bg: #f0f4f8;
+            --secondary-bg: #e0e0e0;
+            --text-color: #1a1a1a;
+            --card-bg: #ffffff;
+            --accent-color: #0077b6;
+            --highlight-color: #0096c7;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            scroll-behavior: smooth;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        h1, h2 {
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin: 0;
+        }
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        a:hover {
+            color: var(--highlight-color);
+        }
+        section {
+            padding: 100px 20px;
+            text-align: center;
+            min-height: 60vh;
+            position: relative;
+        }
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7));
+            padding: 15px 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s;
+        }
+        [data-theme="light"] nav {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        .nav-links a {
+            font-size: 1em;
+            padding: 10px 15px;
+            border-radius: 25px;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .nav-links a:hover {
+            background: var(--highlight-color);
+            color: var(--light-text);
+            transform: translateY(-2px);
+        }
+        .hamburger {
+            display: none;
+            font-size: 1.8em;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: transform 0.3s;
+        }
+        .hamburger:hover {
+            transform: scale(1.1);
+        }
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.5em;
+            color: var(--text-color);
+            transition: transform 0.3s;
+        }
+        .theme-toggle:hover {
+            transform: rotate(20deg);
+        }
+        /* Mobile Menu */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--secondary-bg);
+                padding: 20px 0;
+                animation: slideIn 0.3s ease-in-out;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links a {
+                margin: 10px 0;
+                font-size: 1.2em;
+            }
+            .hamburger {
+                display: block;
+            }
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        /* Cover Page */
+        #cover {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: url('cinematic-background.jpg') no-repeat center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+        #cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.4));
+            z-index: 1;
+        }
+        [data-theme="light"] #cover::before {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.3));
+        }
+        #cover h1 {
+            font-size: 4.5em;
+            z-index: 2;
+            animation: textPop 1.5s ease-out;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        #cover p {
+            font-size: 2em;
+            z-index: 2;
+            animation: textPop 1.8s ease-out 0.2s;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        @keyframes textPop {
+            0% { transform: scale(0.9) translateY(20px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        /* About */
+        #about {
+            background-color: var(--secondary-bg);
+            padding: 120px 20px;
+        }
+        #about .profile-img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 30px;
+            border: 4px solid var(--highlight-color);
+            box-shadow: 0 0 20px rgba(72, 202, 228, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        #about .bio {
+            max-width: 800px;
+            font-size: 1.1em;
+            margin: 0 auto 40px;
+            line-height: 1.9;
+            animation: fadeInUp 1s ease-out;
+        }
+        #about .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        #about .skills span {
+            background: linear-gradient(45deg, var(--accent-color), var(--highlight-color));
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.9em;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        #about .skills span:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(72, 202, 228, 0.5);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Projects */
+        #projects {
+            background-color: var(--primary-bg);
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .project {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            transition: transform 0.4s, box-shadow 0.4s;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.5s ease-out;
+        }
+        .project::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.3));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .project:hover::before {
+            opacity: 1;
+        }
+        .project:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(72, 202, 228, 0.3);
+        }
+        .project iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+            border-radius: 10px;
+            transition: transform 0.4s;
+        }
+        .project:hover iframe {
+            transform: scale(1.02);
+        }
+        .project h3 {
+            margin: 20px 0 10px;
+            font-size: 1.4em;
+        }
+        .project p {
+            font-size: 0.95em;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        /* Skills */
+        .skills-category {
+            margin: 50px 0;
+        }
+        .skills-category h3 {
+            font-size: 1.8em;
+            color: var(--highlight-color);
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+        .skills-category h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            width: 50px;
+            height: 2px;
+            background: var(--highlight-color);
+            transform: translateX(-50%);
+        }
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .skill {
+            background: var(--card-bg);
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 0.9em;
+            transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        .skill:hover {
+            transform: translateY(-5px);
+            background: var(--highlight-color);
+            color: var(--light-text);
+            box-shadow: 0 5px 15px rgba(72, 202, 228, 0.5);
+        }
+        /* Experience */
+        #experience {
+            background-color: var(--primary-bg);
+        }
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background: var(--highlight-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            position: relative;
+            margin: 50px 0;
+            width: 45%;
+            padding: 25px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-sizing: border-box;
+            transition: transform 0.4s, box-shadow 0.4s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: slideInLeft 0.5s ease-out;
+        }
+        .timeline-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(72, 202, 228, 0.3);
+        }
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+        .timeline-item:nth-child(even) {
+            left: 55%;
+            text-align: left;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--highlight-color);
+            border-radius: 50%;
+            top: 30px;
+            box-shadow: 0 0 10px var(--highlight-color);
+        }
+        .timeline-item:nth-child(odd)::before {
+            right: -10px;
+        }
+        .timeline-item:nth-child(even)::before {
+            left: -10px;
+        }
+        .timeline-item h3 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+        .timeline-item p {
+            font-size: 0.95em;
+            opacity: 0.8;
+        }
+        @keyframes slideInLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        /* Contact */
+        #contact {
+            background-color: var(--secondary-bg);
+            padding-bottom: 150px;
+        }
+        .contact-icons {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+        .contact-icons a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 2.2em;
+            transition: transform 0.3s, text-shadow 0.3s;
+        }
+        .contact-icons a:hover {
+            transform: scale(1.2) rotate(5deg);
+            text-shadow: 0 0 15px var(--highlight-color);
+        }
+        .contact-icons a div {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: var(--text-color);
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        .contact-icons a:hover div {
+            opacity: 1;
+        }
+        .fa-envelope { color: #e63946; }
+        .fa-envelope:hover { color: #ff4b3e; }
+        .fa-linkedin { color: #0a66c2; }
+        .fa-linkedin:hover { color: #1da1f2; }
+        .fa-whatsapp { color: #25D366; }
+        .fa-whatsapp:hover { color: #1ebe5a; }
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            #cover h1 {
+                font-size: 3em;
+            }
+            #cover p {
+                font-size: 1.5em;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-item {
+                width: 80%;
+                left: 50px !important;
+                text-align: left !important;
+            }
+            .timeline-item::before {
+                left: -31px !important;
+            }
+            .contact-icons {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .contact-icons a {
+                font-size: 2em;
+            }
+            .contact-icons a div {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <i class="fas fa-bars hamburger"></i>
+            <div class="nav-links">
+                <a href="#cover">Home</a>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <i class="fas fa-sun theme-toggle"></i>
+        </div>
+    </nav>
+
+    <!-- Cover Page -->
+    <section id="cover">
+        <h1>Ziad Alkamash</h1>
+        <p>Creative Video Editor</p>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2>About Me</h2>
+        <img src="me.jpg" alt="Ziad Alkamash Profile" class="profile-img">
+        <p class="bio">
+            Creative and detail-oriented Video and Audio Editor with over 8 years of experience 
+            in producing high-quality educational videos, YouTube content, and social media projects. 
+            Skilled in Camtasia, Adobe Premiere Pro, Audacity, and Adobe Audition, with a strong background 
+            in IT, networking, and embedded systems. Adept at integrating technology and creativity to deliver 
+            engaging visual content that enhances learning, boosts engagement, and drives results.
+        </p>
+        <div class="skills">
+            <span>Camtasia</span>
+            <span>Audacity</span>
+            <span>Adobe Premiere Pro</span>
+            <span>Adobe Audition</span>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <h2>Showreel / Projects</h2>
+        <div class="project-grid">
+            <div class="project">
+                <iframe width="100%" height="315" src="https://www.youtube.com/embed/GD4BJitZQD4?si=G04dyNe5EnOgPw6I" title="Quran Videos" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <h3>Quran Videos</h3>
+                <p>I handled the full video editing and audio engineering, paying attention to every detail to deliver a meaningful and impactful work.</p>
+            </div>
+            <div class="project">
+                <div style="padding:56.25% 0 0 0;position:relative;">
+                    <iframe src="https://player.vimeo.com/video/1123383991?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Al Forsan Schools Video"></iframe>
+                </div>
+                <h3>Al Forsan Schools in Saudi Arabia</h3>
+                <p>Produced an educational video covering Mathematics with active student participation to create an engaging learning experience.</p>
+            </div>
+            <div class="project">
+                <div style="padding:56.25% 0 0 0;position:relative;">
+                    <iframe src="https://player.vimeo.com/video/1123385600?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Graduation Project"></iframe>
+                </div>
+                <h3>My Graduation Project Overview</h3>
+                <p>I created this video to explain the concept and workflow of my graduation project, handling both video editing and audio engineering for a clear and professional presentation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2>Skills</h2>
+        <div class="skills-category">
+            <h3>🎬 Technical Skills</h3>
+            <div class="skills-list">
+                <div class="skill">Video Editing</div>
+                <div class="skill">Color Correction & Grading</div>
+                <div class="skill">Audio Editing & Mixing</div>
+                <div class="skill">Visual Effects (Basics)</div>
+                <div class="skill">Transitions & Video Effects</div>
+                <div class="skill">Multi-Camera Editing</div>
+                <div class="skill">Exporting & Compression</div>
+            </div>
+        </div>
+        <div class="skills-category">
+            <h3>💻 Software Skills</h3>
+            <div class="skills-list">
+                <div class="skill">Adobe Premiere Pro</div>
+                <div class="skill">Camtasia Studio</div>
+                <div class="skill">Adobe Audition</div>
+                <div class="skill">Audacity</div>
+            </div>
+        </div>
+        <div class="skills-category">
+            <h3>⚡ Creative Skills</h3>
+            <div class="skills-list">
+                <div class="skill">Storytelling</div>
+                <div class="skill">Creative Thinking</div>
+                <div class="skill">Typography in Motion</div>
+                <div class="skill">Engaging Intros/Outros</div>
+            </div>
+        </div>
+        <div class="skills-category">
+            <h3>🤝 Personal Skills</h3>
+            <div class="skills-list">
+                <div class="skill">Attention to Detail</div>
+                <div class="skill">Time Management</div>
+                <div class="skill">Teamwork & Collaboration</div>
+                <div class="skill">Communication Skills</div>
+                <div class="skill">Problem Solving</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+        <h2>Work Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Video Editor</h3>
+                <p>Freelancer | 2016-present</p>
+                <p>Creative Video Editor passionate about producing engaging and high-quality content.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <div class="contact-icons">
+            <a href="mailto:ziadalqamash23@gmail.com" title="Email">
+                <i class="fas fa-envelope"></i>
+                <div>Email</div>
+            </a>
+            <a href="https://www.linkedin.com/in/ziad-alkamash-61472b21b" title="LinkedIn" target="_blank">
+                <i class="fab fa-linkedin"></i>
+                <div>LinkedIn</div>
+            </a>
+            <a href="https://wa.me/201007505707" title="WhatsApp" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                <div>WhatsApp</div>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('fa-bars');
+            hamburger.classList.toggle('fa-times');
+        });
+
+        // Close menu when clicking a link on mobile
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('active');
+                    hamburger.classList.add('fa-bars');
+                    hamburger.classList.remove('fa-times');
+                }
+            });
+        });
+
+        // Close menu when clicking outside on mobile
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768 && !navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+                navLinks.classList.remove('active');
+                hamburger.classList.add('fa-bars');
+                hamburger.classList.remove('fa-times');
+            }
+        });
+
+        // Theme Toggle
+        const themeToggle = document.querySelector('.theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', currentTheme);
+            themeToggle.classList.toggle('fa-sun');
+            themeToggle.classList.toggle('fa-moon');
+        });
+
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('animate-section');
+            observer.observe(section);
+        });
+
+        // Add visible class for animations
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .animate-section {
+                opacity: 0;
+                transform: translateY(50px);
+                transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+            }
+            .animate-section.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
